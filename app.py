@@ -214,7 +214,9 @@ if st.session_state.analysis_ready and st.session_state.repo_info:
         with col:
             st.markdown(
                 f'<div class="repo-card"><div class="repo-label">{label}</div>'
-                f'<div class="repo-value">{value:,}</div></div>',
+                f'<div class="repo-value">{value:,}</div></div>'
+               if isinstance(value, (int, float))
+               else f'<div class="repo-value">{value}</div></div>',
                 unsafe_allow_html=True,
             )
     st.write("")
